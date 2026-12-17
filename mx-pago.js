@@ -6,8 +6,26 @@
     "diplomatura-en-ecografia-animal": { link: "https://pay.rebill.com/vialab-academy/pl_3855b2aab8da4477a94e90beb6209a33", total: "3,020", c6: "561.95", c12: "305.76" }
   };
   var p = location.pathname;
+  if (p !== "/mx" && p.indexOf("/mx/") !== 0) return;
+  function slugDe(u) { return ((u || "").split("/products/")[1] || "").replace(/[\/?#].*$/, "").replace(/\.html$/, ""); }
+
+  // Tarjetas de curso (inicio, listado): mismo formato que Argentina — mensualidades arriba, transferencia abajo
+  function tarjetas() {
+    [].forEach.call(document.querySelectorAll(".vl-card__buy"), function (b) {
+      var k = CURSOS[slugDe(b.getAttribute("href"))];
+      var foot = b.closest(".vl-card__foot"), pr = foot && foot.querySelector(".vl-price");
+      if (!k || !pr || pr.getAttribute("data-vlr")) return;
+      var main = pr.querySelector(".vl-price__main"), spei = main ? main.textContent.replace(/[^0-9.,$]/g, "") : "";
+      pr.setAttribute("data-vlr", "1");
+      pr.innerHTML = '<p class="vl-price__label">12 mensualidades de</p> <p class="vl-price__main">$' + k.c12 + ' <span>MXN</span></p>' +
+        '<p class="vl-price__note">con tarjeta de crédito · o 6 de $' + k.c6 + '</p>' +
+        (spei ? '<p class="vl-price__final"><span>o</span> <strong>' + spei + ' MXN</strong> en un solo pago por transferencia (SPEI)</p>' : "");
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tarjetas); else tarjetas();
+
   if (p.indexOf("/mx/products/") !== 0) return;
-  var c = CURSOS[(p.split("/products/")[1] || "").replace(/[\/?#].*$/, "").replace(/\.html$/, "")];
+  var c = CURSOS[slugDe(p)];
   if (!c) return;
 
   function api() {
