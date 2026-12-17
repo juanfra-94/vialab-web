@@ -1,0 +1,23 @@
+name: Agregar promo.js a todas las paginas
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  agregar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: deploy
+      - name: Insertar script en cada HTML (una sola vez)
+        run: |
+          n=0
+          for f in $(grep -rL --include=*.html --exclude-dir=.git 'src="/promo.js"' .); do
+            if grep -q '</head>' "$f"; then sed -i 's#</head>#<script src="/promo.js" defer></script></head>#' "$f"; n=$((n+1)); fi
+          done
+          echo "Paginas modificadas: $n"
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Script de campana en todas las paginas" || echo "Nada para cambiar"
+          git push
