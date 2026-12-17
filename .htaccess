@@ -16,7 +16,7 @@ ExpiresByType text/css "access plus 7 days"
 ExpiresByType application/javascript "access plus 7 days"
 </IfModule>
 <IfModule mod_headers.c>
-<FilesMatch "^(promo|curso-video|mx-pago)\.js$">
+<FilesMatch "^(promo|curso-video|mx-pago|pixel-base|web-fixes|admin-editar)\.js$">
 Header set Cache-Control "no-cache"
 </FilesMatch>
 </IfModule>
