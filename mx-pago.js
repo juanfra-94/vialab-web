@@ -51,7 +51,7 @@
     det.className = "vlr-det";
     det.setAttribute("data-vlr-det", "");
     det.innerHTML = '<div><span>12 mensualidades de</span><b>$' + c.c12 + ' MXN</b></div><div><span>6 mensualidades de</span><b>$' + c.c6 + ' MXN</b></div>' +
-      '<small>Pago seguro con tarjeta en Rebill. Las mensualidades incluyen el costo de financiación. Para pagar en un solo pago, elegí transferencia (SPEI).</small>';
+      '<small>Pago seguro con tarjeta en Rebill. Las mensualidades incluyen el costo de financiación. Para pagar en un solo pago, elige transferencia (SPEI).</small>';
     legend.insertAdjacentElement("afterend", det);
     legend.insertAdjacentElement("afterend", opt);
 
@@ -91,7 +91,7 @@
       }
       try { if (window.fbq) fbq("track", "InitiateCheckout", { currency: "MXN", value: parseFloat(c.total.replace(",", "")) }); } catch (er) {}
       var after = form.querySelector("[data-vl-ins-after]");
-      if (after) { after.hidden = false; var t = after.querySelector("p"); if (t) t.innerHTML = "<strong>¿Ya pagaste con tarjeta?</strong> Avisanos por WhatsApp así te enviamos el acceso."; }
+      if (after) { after.hidden = false; var t = after.querySelector("p"); if (t) t.innerHTML = "<strong>¿Ya pagaste con tarjeta?</strong> Avísanos por WhatsApp y te enviamos el acceso."; }
     }, true);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();

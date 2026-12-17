@@ -44,7 +44,13 @@
   }
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
   function short() { var t = left(); return (t.d ? t.d + "d " : "") + pad(t.h) + "h " + pad(t.m) + "m " + pad(t.s) + "s"; }
-  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  var MXP = /^\/mx(\/|$)/.test(location.pathname);
+  function tu(h) { // México: tuteo
+    if (!MXP || h == null) return h;
+    return h.replace(/Aprovechá el verano/g, "Aprovecha las vacaciones").replace(/\bInscribite/g, "Inscríbete").replace(/\binscribite/g, "inscríbete")
+      .replace(/\btené\b/g, "ten").replace(/\bcursalo\b/g, "cúrsalo");
+  }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = tu(html); return e; }
 
   function build() {
     // 1) Cinta arriba de todo
@@ -86,7 +92,7 @@
 
     // 3) En la página de cada curso, junto al precio
     var top = document.querySelector(".vl-ck__top");
-    if (top) top.insertAdjacentHTML("afterend", '<div class="vlx-card">🎁 <b>Hot Sale de fiestas:</b> inscribite ahora con el precio 2026 y tené acceso todo 2027. Termina en <span class="vlx-cd"></span></div>');
+    if (top) top.insertAdjacentHTML("afterend", tu('<div class="vlx-card">🎁 <b>Hot Sale de fiestas:</b> inscribite ahora con el precio 2026 y tené acceso todo 2027. Termina en <span class="vlx-cd"></span></div>'));
 
     // 4) Etiqueta en cada tarjeta de curso
     document.querySelectorAll(".vl-card__buy").forEach(function (b) {

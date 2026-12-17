@@ -78,6 +78,38 @@
     }).catch(function (e) { status.style.color = C.rose; status.textContent = e.message; var x = el("button", btnCss + "background:#F1EDF8;color:" + C.ink + ";margin-top:12px;", "Cerrar"); x.onclick = close; box.appendChild(x); });
   }
 
-  setInterval(inject, 700);
-  inject();
+
+  /* Seguimiento de inscripciones pendientes: antigüedad + botón para escribir por WhatsApp o mail (lo envía el admin). */
+  var MESES = { enero: 0, febrero: 1, marzo: 2, abril: 3, mayo: 4, junio: 5, julio: 6, agosto: 7, septiembre: 8, setiembre: 8, octubre: 9, noviembre: 10, diciembre: 11 };
+  function seguimiento() {
+    if (location.pathname.replace(/\/$/, "") !== "/admin") return;
+    document.querySelectorAll("section.card").forEach(function (card) {
+      if (card.getAttribute("data-vl-seg") || card.textContent.indexOf("Aprobar y dar acceso") < 0) return;
+      var nameEl = card.querySelector("b"), info = card.querySelector(".small.muted");
+      if (!nameEl || !info) return;
+      card.setAttribute("data-vl-seg", "1");
+      var nombre = nameEl.textContent.trim().split(/\s+/)[0];
+      nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1).toLowerCase();
+      var txt = info.textContent, mail = (txt.match(/[^\s·]+@[^\s·]+/) || [])[0] || "";
+      var tel = ((txt.match(/WhatsApp\s*([+\d][\d\s\-()]{6,})/) || [])[1] || "").replace(/\D/g, "");
+      var dias = null, m = card.textContent.match(/Llegó el (\d{1,2}) de (\w+) de (\d{4})/);
+      if (m && MESES[m[2].toLowerCase()] != null) dias = Math.floor((Date.now() - new Date(+m[3], MESES[m[2].toLowerCase()], +m[1])) / 864e5);
+      var metodo = (card.querySelector(".chip") || {}).textContent || "";
+      var msg = "Hola " + nombre + "! Te escribo de Vialab Academy. Vimos que empezaste tu inscripción" + (metodo ? " (" + metodo.trim() + ")" : "") +
+        " pero todavía no nos llegó la confirmación del pago. ¿Pudiste completarlo? Si tuviste algún problema, te ayudamos por acá.";
+      var row = el("div", "display:flex;flex-wrap:wrap;gap:8px;align-items:center;");
+      if (dias != null) {
+        var tag = el("span", "border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;background:" + (dias >= 1 ? "#FDE7EF;color:" + C.rose : "#EEE8FB;color:" + C.violet) + ";",
+          dias === 0 ? "Llegó hoy" : "Sin terminar hace " + dias + (dias === 1 ? " día" : " días"));
+        row.appendChild(tag);
+      }
+      function link(txt, href, bg, fg) { var a = el("a", btnCss + "padding:8px 14px;font-size:14px;text-decoration:none;background:" + bg + ";color:" + fg + ";", txt); a.href = href; a.target = "_blank"; a.rel = "noopener"; row.appendChild(a); }
+      if (tel) link("Escribir por WhatsApp", "https://wa.me/" + tel + "?text=" + encodeURIComponent(msg), "#25D366", "#fff");
+      if (mail) link("Escribir por mail", "mailto:" + mail + "?subject=" + encodeURIComponent("Tu inscripción en Vialab Academy") + "&body=" + encodeURIComponent(msg), "#F1EDF8", C.ink);
+      card.appendChild(row);
+    });
+  }
+
+  setInterval(function () { inject(); seguimiento(); }, 700);
+  inject(); seguimiento();
 })();
