@@ -2,7 +2,8 @@
    Para sumar otro curso: agregar el slug del producto con su video (.mp4 liviano, en la raíz de la web) y su portada (.jpg). */
 (function () {
   var VIDEOS = {
-    "terapeutica-ocular-en-oftalmologia-practica-en-pequenos-animales": { src: "/video-oftalmologia.mp4", poster: "/video-oftalmologia.jpg", curso: "Oftalmología" }
+    "terapeutica-ocular-en-oftalmologia-practica-en-pequenos-animales": { src: "/video-oftalmologia.mp4", poster: "/video-oftalmologia.jpg", curso: "Oftalmología" },
+    "diplomatura-en-ecografia-animal": { src: "/video-ecografia.mp4", poster: "/video-ecografia.jpg", curso: "Ecografía" }
   };
   var slug = (location.pathname.match(/\/products\/([^\/?#]+)/) || [])[1];
   var v = slug && VIDEOS[slug.replace(/\.html$/, "")];
