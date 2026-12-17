@@ -92,6 +92,9 @@
       nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1).toLowerCase();
       var txt = info.textContent, mail = (txt.match(/[^\s·]+@[^\s·]+/) || [])[0] || "";
       var tel = ((txt.match(/WhatsApp\s*([+\d][\d\s\-()]{6,})/) || [])[1] || "").replace(/\D/g, "");
+      var esMX = /MX|M[ée]xico|SPEI|Rebill/i.test((card.querySelector(".chip") || {}).textContent || "");
+      if (/^0?\d{10}$/.test(tel)) tel = (esMX ? "52" : "549") + tel.replace(/^0/, ""); // número sin código de país
+      else if (/^54(?!9)\d{10}$/.test(tel)) tel = "549" + tel.slice(2); // Argentina: WhatsApp necesita el 9
       var dias = null, m = card.textContent.match(/Llegó el (\d{1,2}) de (\w+) de (\d{4})/);
       if (m && MESES[m[2].toLowerCase()] != null) dias = Math.floor((Date.now() - new Date(+m[3], MESES[m[2].toLowerCase()], +m[1])) / 864e5);
       var metodo = (card.querySelector(".chip") || {}).textContent || "";
