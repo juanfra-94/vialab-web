@@ -11,7 +11,7 @@
   window.__vlPromo = 1;
 
   var css = "" +
-    ".vlx-bar{background:linear-gradient(90deg,#2B1470,#6B3FE3 55%,#B8326B);color:#fff;font:600 14px/1.3 Outfit,system-ui,sans-serif;text-align:center;padding:10px 16px;position:relative;z-index:5}" +
+    ".vlx-bar{background:linear-gradient(90deg,#2B1470,#6B3FE3 55%,#B8326B);color:#fff;font:600 14px/1.3 Outfit,system-ui,sans-serif;text-align:center;padding:9px 16px;position:-webkit-sticky;position:sticky;top:0;z-index:60;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 12px rgba(28,0,114,.25)}.vlx-short{display:none}#inscripcion{scroll-margin-top:64px}" +
     ".vlx-bar a{color:#fff;text-decoration:none}.vlx-bar b{color:#FFD66B}.vlx-bar .vlx-cd{font-variant-numeric:tabular-nums;white-space:nowrap;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 10px;margin-left:6px}" +
     ".vlx-hero{position:relative;overflow:hidden;margin:0;width:100%;background:radial-gradient(55% 90% at 88% 0%,rgba(184,50,107,.32),rgba(184,50,107,0) 70%),linear-gradient(180deg,#6A4ADD 0%,#7A55E8 55%,#9D77F6 100%);color:#fff;font-family:Outfit,system-ui,sans-serif;box-sizing:border-box}" +
     ".vlx-hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}" +
@@ -32,7 +32,8 @@
     ".vlx-card{margin:14px 0;border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,#2B1470,#6B3FE3);color:#fff;font:500 14px/1.4 Outfit,system-ui,sans-serif}" +
     ".vlx-card b{color:#FFD66B}.vlx-card .vlx-cd{font-variant-numeric:tabular-nums;font-weight:700}" +
     ".vlx-chip{display:block;width:fit-content;margin:0 0 10px;background:linear-gradient(90deg,#B8326B,#6B3FE3);color:#fff;border-radius:999px;padding:5px 12px;font:600 12px/1.2 Outfit,system-ui,sans-serif}" +
-    "@media (max-width:760px){.vlx-in{grid-template-columns:1fr;padding:30px 20px 28px}.vlx-boxes div{min-width:56px}.vlx-boxes b{font-size:24px}.vlx-bar{font-size:13px}}";
+    "@media (max-width:760px){.vlx-in{grid-template-columns:1fr;padding:30px 20px 28px}.vlx-boxes div{min-width:56px}.vlx-boxes b{font-size:24px}.vlx-bar{font-size:12.5px;padding:8px 10px}.vlx-long{display:none}.vlx-short{display:inline}.vlx-bar .vlx-cd{margin-left:4px;padding:2px 8px}.vlx-sm .vlx-in{padding:22px 20px}}" +
+    ".vlx-sm .vlx-in{padding:28px 32px;grid-template-columns:1.4fr 1fr}.vlx-sm .vlx-h{font-size:clamp(24px,3vw,36px);margin:10px 0 8px}.vlx-sm .vlx-gift{margin:0 0 16px}.vlx-sm .vlx-cdw{padding:16px}.vlx-sm .vlx-boxes b{font-size:26px}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   var MX = location.pathname === "/mx" || location.pathname.indexOf("/mx/") === 0;
@@ -47,7 +48,7 @@
 
   function build() {
     // 1) Cinta arriba de todo
-    var bar = el("div", "vlx-bar", '<a href="' + CURSOS + '">❄ <b>Hot Sale de fiestas</b> · Inscribite con el precio 2026 y tené acceso a tu curso todo 2027 <span class="vlx-cd"></span></a>');
+    var bar = el("div", "vlx-bar", '<a href="' + CURSOS + '">❄ <b>Hot Sale de fiestas</b><span class="vlx-long"> · Inscribite con el precio 2026 y tené acceso a tu curso todo 2027</span><span class="vlx-short"> · Precio 2026 + acceso 2027</span> <span class="vlx-cd"></span></a>');
     document.body.insertBefore(bar, document.body.firstChild);
 
     // 2) Banner con nieve (inicio y listado de cursos)
@@ -66,6 +67,21 @@
         '<div><b data-k="m">00</b><span>min</span></div><div><b data-k="s">00</b><span>seg</span></div></div></div></div>');
       main.insertBefore(hero, main.firstChild);
       snow(hero.querySelector("canvas"), hero);
+    }
+
+    // 2b) Banner compacto arriba de la página de cada curso
+    if (main && p.indexOf("/products/") === 0) {
+      var sm = el("section", "vlx-hero vlx-sm",
+        '<canvas></canvas><div class="vlx-in"><div>' +
+        '<span class="vlx-k">🎄 Hot Sale de fiestas</span>' +
+        '<h2 class="vlx-h">Precio 2026 y <em>acceso todo 2027</em></h2>' +
+        '<div class="vlx-gift"><i>🎁</i><div>Inscribite ahora a este curso con el precio 2026 y cursalo a tu ritmo durante todo 2027.</div></div>' +
+        '<a class="vlx-btn" href="#inscripcion">Inscribirme con el precio 2026 →</a></div>' +
+        '<div class="vlx-cdw"><p>La promo termina en</p><div class="vlx-boxes">' +
+        '<div><b data-k="d">0</b><span>días</span></div><div><b data-k="h">00</b><span>horas</span></div>' +
+        '<div><b data-k="m">00</b><span>min</span></div><div><b data-k="s">00</b><span>seg</span></div></div></div></div>');
+      main.insertBefore(sm, main.firstChild);
+      snow(sm.querySelector("canvas"), sm);
     }
 
     // 3) En la página de cada curso, junto al precio
