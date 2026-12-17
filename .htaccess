@@ -15,3 +15,8 @@ ExpiresByType image/* "access plus 30 days"
 ExpiresByType text/css "access plus 7 days"
 ExpiresByType application/javascript "access plus 7 days"
 </IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "^(promo|curso-video)\.js$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
