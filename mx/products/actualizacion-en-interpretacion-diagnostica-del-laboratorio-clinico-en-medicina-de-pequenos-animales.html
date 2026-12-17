@@ -9,9 +9,9 @@ window.vlSetCountry=function(c){save(c);go(c);};
 var c=null;try{c=localStorage.getItem(K)}catch(e){}
 if(c){go(c);return;}
 H.style.visibility='hidden';var done=false;
-function fin(x){if(done)return;done=true;save(x);go(x);}
-setTimeout(function(){fin(MX?'MX':'AR')},2500);
-fetch('https://www.cloudflare.com/cdn-cgi/trace').then(function(r){return r.text()}).then(function(t){var m=t.match(/loc=([A-Z]{2})/);fin(m&&m[1]==='MX'?'MX':'AR')}).catch(function(){fetch('https://get.geojs.io/v1/ip/country.json').then(function(r){return r.json()}).then(function(j){fin(j.country==='MX'?'MX':'AR')}).catch(function(){fin(MX?'MX':'AR')})});
+function fin(x){save(x);if(done)return;done=true;go(x);}
+setTimeout(function(){if(done)return;done=true;H.style.visibility='';},700);
+fetch('https://www.cloudflare.com/cdn-cgi/trace').then(function(r){return r.text()}).then(function(t){var m=t.match(/loc=([A-Z]{2})/);fin(m&&m[1]==='MX'?'MX':'AR')}).catch(function(){fetch('https://get.geojs.io/v1/ip/country.json').then(function(r){return r.json()}).then(function(j){fin(j.country==='MX'?'MX':'AR')}).catch(function(){if(!done){done=true;H.style.visibility='';}})});
 })();window.Shopify=window.Shopify||{designMode:false,locale:'es',country:'MX',currency:{active:'MXN',rate:'1.0'},routes:{root:'/'}};</script>
 <meta charset="utf-8"/>
 <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
@@ -920,7 +920,7 @@ fetch('https://www.cloudflare.com/cdn-cgi/trace').then(function(r){return r.text
 
 
 <meta content="aa507076-b8d6-4816-bb96-848a88ac94a3-1794364733" name="request-id"/>
-<script src="/promo.js?v=5" defer></script><script src="/curso-video.js?v=5" defer></script><script src="/mx-pago.js?v=5" defer></script><script src="/pixel-base.js?v=5" defer></script></head>
+<script src="/promo.js?v=6" defer></script><script src="/curso-video.js?v=6" defer></script><script src="/mx-pago.js?v=6" defer></script><script src="/pixel-base.js?v=6" defer></script><script src="/web-fixes.js?v=6" defer></script></head>
 <body class="template-product template-product">
 <a class="skip-to-content-link visually-hidden" href="#MainContent">
       Ir al contenido
@@ -1903,7 +1903,7 @@ object-fit: cover;" width="1000"/>
 </div>
 <div class="vl-curso">
 <div class="vl-curso__main">
-<header class="vl-curso__head"><p class="vl-curso__eyebrow">Veterinaria</p><h1 class="vl-curso__title">Interpretación diagnóstica del laboratorio</h1><p class="vl-curso__intro">Interpretá hemogramas, bioquímica y urianálisis con criterio clínico: del resultado de laboratorio al diagnóstico y pronóstico en perros y gatos.</p><ul class="vl-curso__meta" role="list"><li>2 meses</li><li>8 módulos</li><li>Casos clínicos</li><li>2 docentes</li></ul>
+<header class="vl-curso__head"><p class="vl-curso__eyebrow">Veterinaria</p><h1 class="vl-curso__title">Interpretación diagnóstica del laboratorio</h1><p class="vl-curso__intro">Interpreta hemogramas, bioquímica y urianálisis con criterio clínico: del resultado de laboratorio al diagnóstico y pronóstico en perros y gatos.</p><ul class="vl-curso__meta" role="list"><li>2 meses</li><li>8 módulos</li><li>Casos clínicos</li><li>2 docentes</li></ul>
 </header>
 <div class="vl-curso__media"><img alt="Interpretación diagnóstica del laboratorio" fetchpriority="high" height="1400" loading="eager" sizes="(max-width: 989px) 100vw, 60vw" src="/a/9435f99b789a0f59.png" srcset="/a/fb7e63ca4583824e.png 600w, /a/acc8b308f83a38cd.png 900w, /a/d2e47feda516a116.png 1200w, /a/9435f99b789a0f59.png 1400w" width="1400"/>
 </div><section aria-labelledby="vl-template--28698087129402__vialab_curso-obj" class="vl-curso__block">
@@ -1964,7 +1964,7 @@ object-fit: cover;" width="1000"/>
 </div></div><p class="vl-cursada__for"><strong>Ideal para</strong> médicos veterinarios y estudiantes de último año de Medicina Veterinaria.</p></section></div>
 <aside class="vl-curso__aside" data-vl-aside=""><div class="vl-curso__co" id="inscripcion"><div class="vl-ck" data-vl-co="" id="vl-co-template--28698087129402__vialab_curso">
 <div class="vl-ck__top">
-<p class="vl-ck__kicker">Inscribite al curso</p>
+<p class="vl-ck__kicker">Inscríbete al curso</p>
 <p class="vl-ck__name">Interpretación diagnóstica del laboratorio</p><p class="vl-ck__single"><small>Precio del curso</small><strong>$1.400 <span>MXN</span></strong></p></div>
 <form class="vl-ck__form" data-vl-ins="" novalidate=""><fieldset class="vl-ck__data">
 <legend>Tus datos</legend>
@@ -1976,12 +1976,12 @@ object-fit: cover;" width="1000"/>
 <option value="Médico/a veterinario/a">Veterinario/a</option><option value="Técnico/a veterinario/a">Técnico/a</option><option>Estudiante</option><option>Otro</option>
 </select>
 </div>
-<p class="vl-ck__err" data-vl-ins-err="" hidden="">Completá tu nombre y un email válido para continuar.</p>
+<p class="vl-ck__err" data-vl-ins-err="" hidden="">Completa tu nombre y un email válido para continuar.</p>
 </fieldset>
 <button class="vl-ck__btn" data-vl-ins-btn="" type="submit">Continuar</button>
 <p class="vl-ck__hint" data-vl-co-hint=""></p>
 <div class="vl-ck__after" data-vl-ins-after="" hidden="">
-<p><strong>¿Ya pagaste en Mercado Pago?</strong> Avisanos por WhatsApp así te enviamos el acceso.</p>
+<p><strong>¿Ya pagaste en Mercado Pago?</strong> Avísanos por WhatsApp así te enviamos el acceso.</p>
 <button class="vl-ck__btn is-wa" data-vl-ins-notify="" type="button">Ya pagué, avisar por WhatsApp</button>
 </div>
 </form>
@@ -1995,8 +1995,8 @@ object-fit: cover;" width="1000"/>
     function method() { if (WAONLY) return 'wa'; var r = form.querySelector('input[name=pay]:checked'); return r ? r.value : ''; }
     var TXT = {
       mp: ['Pagar con Mercado Pago', 'Se abre Mercado Pago para pagar en cuotas con tu tarjeta.'],
-      tr: ['Enviar comprobante por WhatsApp', 'Transferí al alias y tocá el botón: se abre WhatsApp con tus datos y el curso. Solo adjuntá el comprobante.'],
-      mx: ['Enviar comprobante por WhatsApp', 'Hacé la transferencia y tocá el botón: se abre WhatsApp con tus datos y el curso. Solo adjuntá el comprobante.'],
+      tr: ['Enviar comprobante por WhatsApp', 'Transfiere al alias y toca el botón: se abre WhatsApp con tus datos y el curso. Solo adjunta el comprobante.'],
+      mx: ['Enviar comprobante por WhatsApp', 'Haz la transferencia y toca el botón: se abre WhatsApp con tus datos y el curso. Solo adjunta el comprobante.'],
       wa: ['Inscribirme por WhatsApp', 'Se abre WhatsApp con tus datos y el curso. Te respondemos con los pasos para completar tu inscripción.']
     };
     function sync() {
@@ -2407,7 +2407,7 @@ object-fit: cover;" width="1000"/>
 <span aria-hidden="true" class="vl-cursos__glow vl-cursos__glow--b"></span>
 <section aria-labelledby="vl-template--28698087129402__vialab_otros-title" class="vl-cursos">
 <div class="vl-cursos__head">
-<div><p class="vl-cursos__eyebrow">Seguí formándote</p><h2 class="vl-cursos__title" id="vl-template--28698087129402__vialab_otros-title">Otros cursos que te pueden interesar</h2></div>
+<div><p class="vl-cursos__eyebrow">Sigue formándote</p><h2 class="vl-cursos__title" id="vl-template--28698087129402__vialab_otros-title">Otros cursos que te pueden interesar</h2></div>
 <div class="vl-cursos__nav">
 <button aria-label="Cursos anteriores" class="vl-arrow" data-vl-prev="" type="button">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
@@ -2472,7 +2472,7 @@ object-fit: cover;" width="1000"/>
 </li><li class="vl-card">
 <a aria-hidden="true" class="vl-card__media" href="/mx/products/actualizacion-en-interpretacion-diagnostica-del-laboratorio-clinico-en-medicina-de-pequenos-animales" tabindex="-1"><img alt="Interpretación diagnóstica del laboratorio" height="1178" loading="lazy" src="/a/14ab19a2cb4ebef5.webp" width="800"/><span class="vl-card__tag">Laboratorio clínico</span></a>
 <div class="vl-card__body">
-<h3 class="vl-card__title"><a href="/mx/products/actualizacion-en-interpretacion-diagnostica-del-laboratorio-clinico-en-medicina-de-pequenos-animales">Interpretación diagnóstica del laboratorio</a></h3><p class="vl-card__desc">Interpretá resultados de laboratorio con criterio clínico y fisiopatológico en pequeños animales.</p><ul class="vl-card__meta" role="list"><li><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path></svg>100% online</li><li><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path></svg>A tu ritmo</li><li><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path></svg>Certificado</li></ul><div class="vl-card__foot"><div class="vl-price"><p class="vl-price__label">Precio para México</p>
+<h3 class="vl-card__title"><a href="/mx/products/actualizacion-en-interpretacion-diagnostica-del-laboratorio-clinico-en-medicina-de-pequenos-animales">Interpretación diagnóstica del laboratorio</a></h3><p class="vl-card__desc">Interpreta resultados de laboratorio con criterio clínico y fisiopatológico en pequeños animales.</p><ul class="vl-card__meta" role="list"><li><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path></svg>100% online</li><li><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path></svg>A tu ritmo</li><li><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path></svg>Certificado</li></ul><div class="vl-card__foot"><div class="vl-price"><p class="vl-price__label">Precio para México</p>
 <p class="vl-price__main">$1.400 <span>MXN</span></p>
 <p class="vl-price__note">Un solo pago por transferencia bancaria (SPEI)</p></div>
 <div class="vl-card__actions"><a class="vl-card__buy" href="/mx/products/actualizacion-en-interpretacion-diagnostica-del-laboratorio-clinico-en-medicina-de-pequenos-animales">Inscribirme
@@ -2602,25 +2602,25 @@ object-fit: cover;" width="1000"/>
 </script>
 </div><div class="shopify-section vl-section" id="shopify-section-template--28698087129402__vialab_faq"><div class="vl-faq-wrap" id="vl-template--28698087129402__vialab_faq">
 <section class="vl-faq">
-<div class="vl-faq__head"><p class="vl-faq__eyebrow">Preguntas frecuentes</p><h2 class="vl-faq__title">Todo lo que necesitás saber antes de empezar</h2><p class="vl-faq__text">¿Te quedó alguna duda? Escribinos y te respondemos a la brevedad.</p><a class="vl-faq__btn" href="https://wa.me/5493516217628?text=Hola+Vialab+Academy%2C+tengo+una+consulta+sobre+los+cursos" rel="noopener" target="_blank">Escribinos por WhatsApp</a></div>
+<div class="vl-faq__head"><p class="vl-faq__eyebrow">Preguntas frecuentes</p><h2 class="vl-faq__title">Todo lo que necesitas saber antes de empezar</h2><p class="vl-faq__text">¿Te quedó alguna duda? Escríbenos y te respondemos a la brevedad.</p><a class="vl-faq__btn" href="https://wa.me/5493516217628?text=Hola+Vialab+Academy%2C+tengo+una+consulta+sobre+los+cursos" rel="noopener" target="_blank">Escríbenos por WhatsApp</a></div>
 <div class="vl-faq__list"><details class="vl-faq__item" open="">
 <summary>
 <h3>¿Los cursos son 100% online?</h3>
 <span aria-hidden="true" class="vl-faq__icon"></span>
 </summary>
-<div class="vl-faq__answer"><p>Sí. Accedés a las clases y al material descargable desde cualquier dispositivo, cuando quieras y desde donde estés.</p></div>
+<div class="vl-faq__answer"><p>Sí. Accedes a las clases y al material descargable desde cualquier dispositivo, cuando quieras y desde donde estés.</p></div>
 </details><details class="vl-faq__item">
 <summary>
 <h3>¿Cómo es la cursada?</h3>
 <span aria-hidden="true" class="vl-faq__icon"></span>
 </summary>
-<div class="vl-faq__answer"><p>Cursás a tu ritmo con las clases y el material del curso, desde cualquier dispositivo y, al terminar, recibís tu certificado.</p></div>
+<div class="vl-faq__answer"><p>Cursas a tu ritmo con las clases y el material del curso, desde cualquier dispositivo y, al terminar, recibes tu certificado.</p></div>
 </details><details class="vl-faq__item">
 <summary>
 <h3>¿Entregan certificado?</h3>
 <span aria-hidden="true" class="vl-faq__icon"></span>
 </summary>
-<div class="vl-faq__answer"><p>Sí. Al terminar recibís tu certificado emitido por Vialab Academy. En la página de cada curso te contamos qué certificación incluye.</p></div>
+<div class="vl-faq__answer"><p>Sí. Al terminar recibes tu certificado emitido por Vialab Academy. En la página de cada curso te contamos qué certificación incluye.</p></div>
 </details><details class="vl-faq__item">
 <summary>
 <h3>¿Quiénes dictan los cursos?</h3>
@@ -2638,7 +2638,7 @@ object-fit: cover;" width="1000"/>
 <h3>¿Cómo me inscribo?</h3>
 <span aria-hidden="true" class="vl-faq__icon"></span>
 </summary>
-<div class="vl-faq__answer"><p>Elegí el curso, hacé clic en comprar y completá el pago. Si tenés dudas antes de inscribirte, escribinos por WhatsApp y te asesoramos.</p></div>
+<div class="vl-faq__answer"><p>Elige el curso, haz clic en comprar y completa el pago. Si tienes dudas antes de inscribirte, escríbenos por WhatsApp y te asesoramos.</p></div>
 </details></div>
 </section>
 </div><script type="application/ld+json">
@@ -2648,17 +2648,17 @@ object-fit: cover;" width="1000"/>
       "mainEntity": [{
             "@type": "Question",
             "name": "¿Los cursos son 100% online?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Accedés a las clases y al material descargable desde cualquier dispositivo, cuando quieras y desde donde estés." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Accedes a las clases y al material descargable desde cualquier dispositivo, cuando quieras y desde donde estés." }
           },
 {
             "@type": "Question",
             "name": "¿Cómo es la cursada?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Cursás a tu ritmo con las clases y el material del curso, desde cualquier dispositivo y, al terminar, recibís tu certificado." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Cursas a tu ritmo con las clases y el material del curso, desde cualquier dispositivo y, al terminar, recibes tu certificado." }
           },
 {
             "@type": "Question",
             "name": "¿Entregan certificado?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Al terminar recibís tu certificado emitido por Vialab Academy. En la página de cada curso te contamos qué certificación incluye." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Al terminar recibes tu certificado emitido por Vialab Academy. En la página de cada curso te contamos qué certificación incluye." }
           },
 {
             "@type": "Question",
@@ -2673,7 +2673,7 @@ object-fit: cover;" width="1000"/>
 {
             "@type": "Question",
             "name": "¿Cómo me inscribo?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Elegí el curso, hacé clic en comprar y completá el pago. Si tenés dudas antes de inscribirte, escribinos por WhatsApp y te asesoramos." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Elige el curso, haz clic en comprar y completa el pago. Si tienes dudas antes de inscribirte, escríbenos por WhatsApp y te asesoramos." }
           }
 ]
     }
@@ -2726,10 +2726,10 @@ object-fit: cover;" width="1000"/>
       #vl-template--28698087129402__vialab_cta .vl-cta__mark { position: absolute; z-index: -1; left: 50%; bottom: -6%; width: 104%; max-width: none; height: auto; transform: translateX(-50%); filter: brightness(0) invert(1); opacity: .09; pointer-events: none; }
       @media (max-width: 749px) { #vl-template--28698087129402__vialab_cta .vl-cta__mark { width: 130%; bottom: -2%; } }
     </style>
-<div class="vl-cta__inner"><p class="vl-cta__eyebrow">Tu próxima especialización</p><h2 class="vl-cta__title">Empezá hoy a llevar tu práctica al siguiente nivel</h2><p class="vl-cta__text">Elegí tu curso, inscribite en minutos y aprendé con especialistas en actividad, a tu ritmo.</p><div class="vl-cta__actions"><a class="vl-cta__btn" href="/mx/collections/all">Elegir mi curso
+<div class="vl-cta__inner"><p class="vl-cta__eyebrow">Tu próxima especialización</p><h2 class="vl-cta__title">Empieza hoy a llevar tu práctica al siguiente nivel</h2><p class="vl-cta__text">Elige tu curso, inscríbete en minutos y aprende con especialistas en actividad, a tu ritmo.</p><div class="vl-cta__actions"><a class="vl-cta__btn" href="/mx/collections/all">Elegir mi curso
             <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
 </a><a class="vl-cta__btn vl-cta__btn--ghost" href="https://wa.me/5493516217628?text=Hola+Vialab+Academy%2C+quiero+inscribirme+a+un+curso" rel="noopener" target="_blank">Hablar con un asesor</a></div><div class="vl-cta__social">
-<span>Seguinos</span><a aria-label="Instagram" href="https://www.instagram.com/vialab.academy/" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="17" rx="5" width="17" x="3.5" y="3.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" fill="currentColor" r=".8"></circle></svg></a><a aria-label="Facebook" href="https://www.facebook.com/people/Vialab-Academy/100090789289703/" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.6-3.5 3.8V11H8v3.5h2.5V21H14v-6.5h2.5l.5-3.5h-3V9.2c0-.4.3-.7.7-.7z"></path></svg></a></div></div>
+<span>Síguenos</span><a aria-label="Instagram" href="https://www.instagram.com/vialab.academy/" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="17" rx="5" width="17" x="3.5" y="3.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" fill="currentColor" r=".8"></circle></svg></a><a aria-label="Facebook" href="https://www.facebook.com/people/Vialab-Academy/100090789289703/" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.6-3.5 3.8V11H8v3.5h2.5V21H14v-6.5h2.5l.5-3.5h-3V9.2c0-.4.3-.7.7-.7z"></path></svg></a></div></div>
 </section>
 </div>
 <style>
@@ -3164,7 +3164,7 @@ object-fit: cover;" width="1000"/>
 </script>
 <!-- Botón Flotante de WhatsApp para Vialab Academy -->
 <a aria-label="Contacto por WhatsApp" class="whatsapp-float" href="https://wa.me/5493516217628?text=Hola%20Vialab%20Academy,%20quiero%20más%20información%20sobre%20sus%20cursos" rel="noopener noreferrer" target="_blank">
-<span class="whatsapp-float__tip">¿Dudas? Escribinos</span>
+<span class="whatsapp-float__tip">¿Dudas? Escríbenos</span>
 <svg fill="#ffffff" height="32" viewbox="0 0 448 512" width="32" xmlns="http://www.w3.org/2000/svg">
 <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.3-63.3-28.3-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.9-186.5 184.9zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
 </svg>

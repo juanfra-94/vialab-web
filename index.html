@@ -9,9 +9,9 @@ window.vlSetCountry=function(c){save(c);go(c);};
 var c=null;try{c=localStorage.getItem(K)}catch(e){}
 if(c){go(c);return;}
 H.style.visibility='hidden';var done=false;
-function fin(x){if(done)return;done=true;save(x);go(x);}
-setTimeout(function(){fin(MX?'MX':'AR')},2500);
-fetch('https://www.cloudflare.com/cdn-cgi/trace').then(function(r){return r.text()}).then(function(t){var m=t.match(/loc=([A-Z]{2})/);fin(m&&m[1]==='MX'?'MX':'AR')}).catch(function(){fetch('https://get.geojs.io/v1/ip/country.json').then(function(r){return r.json()}).then(function(j){fin(j.country==='MX'?'MX':'AR')}).catch(function(){fin(MX?'MX':'AR')})});
+function fin(x){save(x);if(done)return;done=true;go(x);}
+setTimeout(function(){if(done)return;done=true;H.style.visibility='';},700);
+fetch('https://www.cloudflare.com/cdn-cgi/trace').then(function(r){return r.text()}).then(function(t){var m=t.match(/loc=([A-Z]{2})/);fin(m&&m[1]==='MX'?'MX':'AR')}).catch(function(){fetch('https://get.geojs.io/v1/ip/country.json').then(function(r){return r.json()}).then(function(j){fin(j.country==='MX'?'MX':'AR')}).catch(function(){if(!done){done=true;H.style.visibility='';}})});
 })();window.Shopify=window.Shopify||{designMode:false,locale:'es',country:'AR',currency:{active:'ARS',rate:'1.0'},routes:{root:'/'}};</script>
 <meta charset="utf-8"/>
 <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
@@ -882,7 +882,7 @@ fetch('https://www.cloudflare.com/cdn-cgi/trace').then(function(r){return r.text
 
 
 <meta content="97a178c3-2672-4331-af00-4d0cceb955d6-1794364734" name="request-id"/>
-<script src="/promo.js?v=5" defer></script><script src="/pixel-base.js?v=5" defer></script></head>
+<script src="/promo.js?v=6" defer></script><script src="/pixel-base.js?v=6" defer></script><script src="/web-fixes.js?v=6" defer></script></head>
 <body class="template-index template-index">
 <a class="skip-to-content-link visually-hidden" href="#MainContent">
       Ir al contenido
