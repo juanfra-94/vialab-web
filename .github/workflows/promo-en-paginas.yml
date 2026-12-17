@@ -11,7 +11,7 @@ jobs:
           ref: deploy
       - name: Insertar scripts en los HTML (sin duplicar) y forzar version nueva
         run: |
-          V=2
+          V=3
           # Version en los tags existentes (para que los navegadores bajen la nueva)
           grep -rl --include=*.html --exclude-dir=.git 'src="/promo.js' . | xargs -r sed -i -E "s#src=\"/promo\.js(\?v=[0-9]+)?\"#src=\"/promo.js?v=$V\"#g"
           grep -rl --include=*.html --exclude-dir=.git 'src="/curso-video.js' . | xargs -r sed -i -E "s#src=\"/curso-video\.js(\?v=[0-9]+)?\"#src=\"/curso-video.js?v=$V\"#g"
