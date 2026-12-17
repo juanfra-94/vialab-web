@@ -2,8 +2,8 @@
    Para sumar otro curso: agregar el slug con su link de Rebill y los montos que muestra Rebill. */
 (function () {
   var CURSOS = {
-    "terapeutica-ocular-en-oftalmologia-practica-en-pequenos-animales": { link: "https://pay.rebill.com/vialab-academy/pl_2c8158dbcbb14d478d3f78502336900d", total: "1,511", c6: "281.16", c12: "152.98" },
-    "diplomatura-en-ecografia-animal": { link: "https://pay.rebill.com/vialab-academy/pl_3855b2aab8da4477a94e90beb6209a33", total: "3,020", c6: "561.95", c12: "305.76" }
+    "terapeutica-ocular-en-oftalmologia-practica-en-pequenos-animales": { link: "https://pay.rebill.com/vialab-academy/pl_2c8158dbcbb14d478d3f78502336900d", total: "1,511", c6: "281", c12: "153" },
+    "diplomatura-en-ecografia-animal": { link: "https://pay.rebill.com/vialab-academy/pl_3855b2aab8da4477a94e90beb6209a33", total: "3,020", c6: "562", c12: "306" }
   };
   var p = location.pathname;
   if (p !== "/mx" && p.indexOf("/mx/") !== 0) return;
