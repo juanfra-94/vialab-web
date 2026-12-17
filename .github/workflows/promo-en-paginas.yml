@@ -11,20 +11,21 @@ jobs:
           ref: deploy
       - name: Insertar scripts en los HTML (sin duplicar) y forzar version nueva
         run: |
-          V=3
-          # Version en los tags existentes (para que los navegadores bajen la nueva)
-          grep -rl --include=*.html --exclude-dir=.git 'src="/promo.js' . | xargs -r sed -i -E "s#src=\"/promo\.js(\?v=[0-9]+)?\"#src=\"/promo.js?v=$V\"#g"
-          grep -rl --include=*.html --exclude-dir=.git 'src="/curso-video.js' . | xargs -r sed -i -E "s#src=\"/curso-video\.js(\?v=[0-9]+)?\"#src=\"/curso-video.js?v=$V\"#g"
-          n=0
-          for f in $(grep -rL --include=*.html --exclude-dir=.git 'src="/promo.js' .); do
-            if grep -q '</head>' "$f"; then sed -i "s#</head>#<script src=\"/promo.js?v=$V\" defer></script></head>#" "$f"; n=$((n+1)); fi
-          done
-          echo "promo.js agregado en: $n"
-          m=0
-          for f in $(grep -rL --include=*.html --exclude-dir=.git 'src="/curso-video.js' ./products ./mx/products 2>/dev/null); do
-            if grep -q '</head>' "$f"; then sed -i "s#</head>#<script src=\"/curso-video.js?v=$V\" defer></script></head>#" "$f"; m=$((m+1)); fi
-          done
-          echo "curso-video.js agregado en: $m"
+          V=4
+          # poner(script, carpetas...): agrega el tag donde falta y actualiza la version donde ya esta
+          poner() {
+            js="$1"; shift
+            esc=$(echo "$js" | sed 's/\./\\./g')
+            grep -rl --include=*.html --exclude-dir=.git "src=\"/$js" "$@" 2>/dev/null | xargs -r sed -i -E "s#src=\"/$esc(\?v=[0-9]+)?\"#src=\"/$js?v=$V\"#g"
+            n=0
+            for f in $(grep -rL --include=*.html --exclude-dir=.git "src=\"/$js" "$@" 2>/dev/null); do
+              if grep -q '</head>' "$f"; then sed -i "s#</head>#<script src=\"/$js?v=$V\" defer></script></head>#" "$f"; n=$((n+1)); fi
+            done
+            echo "$js agregado en: $n"
+          }
+          poner promo.js .
+          poner curso-video.js ./products ./mx/products
+          poner mx-pago.js ./mx/products
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
