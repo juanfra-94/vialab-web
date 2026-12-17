@@ -48,7 +48,7 @@
   function tu(h) { // México: tuteo
     if (!MXP || h == null) return h;
     return h.replace(/Aprovechá el verano/g, "Aprovecha las vacaciones").replace(/\bInscribite/g, "Inscríbete").replace(/\binscribite/g, "inscríbete")
-      .replace(/\btené\b/g, "ten").replace(/\bcursalo\b/g, "cúrsalo");
+      .replace(/\btené(?![A-Za-zÁ-úñ])/g, "ten").replace(/\bcursalo\b/g, "cúrsalo");
   }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = tu(html); return e; }
 
