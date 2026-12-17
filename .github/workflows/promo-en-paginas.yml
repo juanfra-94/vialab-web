@@ -9,9 +9,45 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: deploy
+      - name: Arreglos en HTML (deteccion de pais rapida y tuteo en Mexico)
+        run: |
+          python3 - . <<'PY'
+          import glob, re, sys
+          root = sys.argv[1] if len(sys.argv) > 1 else "."
+          GEO_OLD = "H.style.visibility='hidden';var done=false;\nfunction fin(x){if(done)return;done=true;save(x);go(x);}\nsetTimeout(function(){fin(MX?'MX':'AR')},2500);"
+          GEO_NEW = "H.style.visibility='hidden';var done=false;\nfunction fin(x){save(x);if(done)return;done=true;go(x);}\nsetTimeout(function(){if(done)return;done=true;H.style.visibility='';},700);"
+          GEO_CATCH_OLD = ".catch(function(){fin(MX?'MX':'AR')})"
+          GEO_CATCH_NEW = ".catch(function(){if(!done){done=true;H.style.visibility='';}})"
+          TU = {
+           "Accedés":"Accedes","accedés":"accedes","accedé":"accede","Accedé":"Accede","Aprendé":"Aprende","aprendé":"aprende","aprendés":"aprendes",
+           "Avisanos":"Avísanos","avisanos":"avísanos","Completá":"Completa","completá":"completa","Conocé":"Conoce","conocé":"conoce",
+           "Cursá":"Cursa","cursá":"cursa","Cursás":"Cursas","cursás":"cursas","Elegí":"Elige","elegí":"elige","Empezá":"Empieza","empezá":"empieza",
+           "Escribinos":"Escríbenos","escribinos":"escríbenos","Hacé":"Haz","hacé":"haz","hacés":"haces","Inscribite":"Inscríbete","inscribite":"inscríbete",
+           "Interpretá":"Interpreta","interpretá":"interpreta","Seguinos":"Síguenos","seguinos":"síguenos","Seguí":"Sigue","seguí":"sigue",
+           "Transferí":"Transfiere","transferí":"transfiere","adjuntá":"adjunta","Adjuntá":"Adjunta","debatís":"debates","llevás":"llevas",
+           "necesitás":"necesitas","Necesitás":"Necesitas","obtenés":"obtienes","Obtenés":"Obtienes","preguntás":"preguntas","recibís":"recibes","Recibís":"Recibes",
+           "repasás":"repasas","resolvés":"resuelves","tenés":"tienes","Tenés":"Tienes","tocá":"toca","Tocá":"Toca","tené":"ten","Tené":"Ten",
+           "podés":"puedes","Podés":"Puedes","querés":"quieres","Querés":"Quieres","Aprovechá":"Aprovecha","aprovechá":"aprovecha","escribí":"escribe",
+           "Escribí":"Escribe","pagá":"paga","Pagá":"Paga","Mirá":"Mira","mirá":"mira","sumate":"súmate","Sumate":"Súmate","Contanos":"Cuéntanos","contanos":"cuéntanos",
+           "Dejanos":"Déjanos","dejanos":"déjanos","inscribirte":"inscribirte","estás":"estás","sos":"eres","Sos":"Eres","vos":"tú","Vos":"Tú",
+          }
+          W = r"A-Za-zÁÉÍÓÚáéíóúÑñÜü"
+          pat = re.compile(r"(?<![" + W + r"])(" + "|".join(sorted(map(re.escape, TU), key=len, reverse=True)) + r")(?![" + W + r"])")
+          n_geo = n_tu = 0
+          for f in glob.glob(root + "/**/*.html", recursive=True):
+              s = open(f, encoding="utf-8").read(); o = s
+              if GEO_OLD in s:
+                  s = s.replace(GEO_OLD, GEO_NEW).replace(GEO_CATCH_OLD, GEO_CATCH_NEW); n_geo += 1
+              rel = f[len(root):].lstrip("/")
+              if rel.startswith("mx/"):
+                  s2 = pat.sub(lambda m: TU[m.group(1)], s)
+                  if s2 != s: n_tu += 1; s = s2
+              if s != o: open(f, "w", encoding="utf-8").write(s)
+          print("geo:", n_geo, "tuteo:", n_tu)
+          PY
       - name: Insertar scripts en los HTML (sin duplicar) y forzar version nueva
         run: |
-          V=5
+          V=6
           # poner(script, carpetas...): agrega el tag donde falta y actualiza la version donde ya esta
           poner() {
             js="$1"; shift
@@ -27,6 +63,7 @@ jobs:
           poner curso-video.js ./products ./mx/products
           poner mx-pago.js ./mx
           poner pixel-base.js .
+          poner web-fixes.js .
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
