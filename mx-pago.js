@@ -32,8 +32,8 @@
     var det = document.createElement("div");
     det.className = "vlr-det";
     det.setAttribute("data-vlr-det", "");
-    det.innerHTML = '<div><span>12 mensualidades de</span><b>$' + c.c12 + ' MXN</b></div><div><span>6 mensualidades de</span><b>$' + c.c6 + ' MXN</b></div><div><span>1 pago con tarjeta</span><b>$' + c.total + ' MXN</b></div>' +
-      '<small>Pago seguro con tarjeta en Rebill. Las mensualidades incluyen el costo de financiación.</small>';
+    det.innerHTML = '<div><span>12 mensualidades de</span><b>$' + c.c12 + ' MXN</b></div><div><span>6 mensualidades de</span><b>$' + c.c6 + ' MXN</b></div>' +
+      '<small>Pago seguro con tarjeta en Rebill. Las mensualidades incluyen el costo de financiación. Para pagar en un solo pago, elegí transferencia (SPEI).</small>';
     legend.insertAdjacentElement("afterend", det);
     legend.insertAdjacentElement("afterend", opt);
 
