@@ -89,6 +89,33 @@
     setTimeout(function () { after.style.boxShadow = ""; }, 2600);
   });
 
+
+  /* 5) Botones "Ver cursos": llevan directo a la grilla de cursos (en la misma página si ya está, o al listado con #cursos). */
+  function grilla() {
+    var q = P.replace(/^\/mx/, "") || "/";
+    if (q !== "/" && q.indexOf("/collections") !== 0) return null; // solo inicio y listado de cursos
+    return document.querySelector(".vl-cursos-wrap") || document.querySelector(".vl-cursos");
+  }
+  function irACursos(suave) {
+    var g = grilla(); if (!g) return false;
+    g = g.querySelector(".vl-cursos__head") || g;
+    var bar = document.querySelector(".vlx-bar"), off = (bar ? bar.offsetHeight : 0) + 24;
+    window.scrollTo({ top: Math.max(0, g.getBoundingClientRect().top + window.pageYOffset - off), behavior: suave ? "smooth" : "auto" });
+    return true;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var u; try { u = new URL(a.getAttribute("href"), location.href); } catch (er) { return; }
+    if (u.origin !== location.origin || !/^(\/mx)?\/collections\/all\/?$/.test(u.pathname) || (u.hash && u.hash !== "#cursos")) return;
+    var g = grilla();
+    if (g && !g.contains(a)) { e.preventDefault(); irACursos(true); }
+    else if (!g) a.setAttribute("href", u.pathname + u.search + "#cursos");
+  }, true);
+  if (location.hash === "#cursos") {
+    window.addEventListener("load", function () { setTimeout(function () { irACursos(false); }, 350); });
+  }
+
   function init() { initAside(); initPais(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   window.addEventListener("load", ajustarAside);
