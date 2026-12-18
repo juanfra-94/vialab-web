@@ -89,7 +89,10 @@
           body: JSON.stringify({ action: "inscripcion", name: name, email: email, whatsapp: d.get("phone"), profession: d.get("role"), course: (document.querySelector("h1") || {}).innerText || document.title, method: "tarjeta mx (Rebill)", amount: "MXN " + c.total, website: d.get("website") || "" })
         }).catch(function () {});
       }
-      try { if (window.fbq) fbq("track", "InitiateCheckout", { currency: "MXN", value: parseFloat(c.total.replace(",", "")) }); } catch (er) {}
+      try { if (window.fbq) { var val = parseFloat(c.total.replace(",", "")), cn = ((document.querySelector("h1") || {}).innerText || "").trim();
+        fbq("track", "InitiateCheckout", { currency: "MXN", value: val });
+        fbq("trackSingle", "1344127704378413", "Lead", { content_name: cn, content_category: "Curso veterinario", method: "rb", currency: "MXN", value: val });
+        fbq("trackSingle", "1344127704378413", "AddPaymentInfo", { content_name: cn, method: "rb", currency: "MXN", value: val }); } } catch (er) {}
       var after = form.querySelector("[data-vl-ins-after]");
       if (after) { after.hidden = false; var t = after.querySelector("p"); if (t) t.innerHTML = "<strong>¿Ya pagaste con tarjeta?</strong> Avísanos por WhatsApp y te enviamos el acceso."; }
     }, true);
