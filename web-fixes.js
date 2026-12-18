@@ -120,3 +120,6 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   window.addEventListener("load", ajustarAside);
 })();
+
+/* Info de cursada y preguntas frecuentes de Oftalmologia y Ecografia (18/12/2026). Carga info-curso.js. No borrar. */
+(function () { var s = document.createElement("script"); s.src = "/info-curso.js?v=1"; s.defer = true; document.head.appendChild(s); })();
