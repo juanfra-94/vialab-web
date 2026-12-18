@@ -32,8 +32,8 @@
     ".vlx-card{margin:14px 0;border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,#2B1470,#6B3FE3);color:#fff;font:500 14px/1.4 Outfit,system-ui,sans-serif}" +
     ".vlx-card b{color:#FFD66B}.vlx-card .vlx-cd{font-variant-numeric:tabular-nums;font-weight:700}" +
     ".vlx-chip{display:block;width:fit-content;margin:0 0 10px;background:linear-gradient(90deg,#B8326B,#6B3FE3);color:#fff;border-radius:999px;padding:5px 12px;font:600 12px/1.2 Outfit,system-ui,sans-serif}" +
-    "@media (max-width:760px){.vlx-in{grid-template-columns:1fr;padding:30px 20px 28px}.vlx-boxes div{min-width:56px}.vlx-boxes b{font-size:24px}.vlx-bar{font-size:12.5px;padding:8px 10px}.vlx-long{display:none}.vlx-short{display:inline}.vlx-bar .vlx-cd{margin-left:4px;padding:2px 8px}.vlx-sm .vlx-in{padding:22px 20px}}" +
-    ".vlx-sm .vlx-in{padding:28px 32px;grid-template-columns:1.4fr 1fr}.vlx-sm .vlx-h{font-size:clamp(24px,3vw,36px);margin:10px 0 8px}.vlx-sm .vlx-gift{margin:0 0 16px}.vlx-sm .vlx-cdw{padding:16px}.vlx-sm .vlx-boxes b{font-size:26px}";
+    ".vlx-sm .vlx-in{padding:28px 32px;grid-template-columns:1.4fr 1fr}.vlx-sm .vlx-h{font-size:clamp(24px,3vw,36px);margin:10px 0 8px}.vlx-sm .vlx-gift{margin:0 0 16px}.vlx-sm .vlx-cdw{padding:16px}.vlx-sm .vlx-boxes b{font-size:26px}" +
+    "@media (max-width:760px){.vlx-in,.vlx-sm .vlx-in{grid-template-columns:1fr;padding:26px 18px 24px;gap:18px}.vlx-h,.vlx-sm .vlx-h{font-size:30px}.vlx-p{font-size:15.5px}.vlx-gift{max-width:none}.vlx-cdw,.vlx-sm .vlx-cdw{padding:16px 12px}.vlx-boxes{gap:8px;flex-wrap:wrap}.vlx-boxes div{min-width:0;flex:1 1 0;padding:9px 4px}.vlx-boxes b,.vlx-sm .vlx-boxes b{font-size:24px}.vlx-boxes span{font-size:10px}.vlx-btn{display:block;text-align:center;padding:14px 18px}.vlx-bar{font-size:12.5px;padding:8px 10px}.vlx-long{display:none}.vlx-short{display:inline}.vlx-bar .vlx-cd{margin-left:4px;padding:2px 8px}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   var MX = location.pathname === "/mx" || location.pathname.indexOf("/mx/") === 0;
