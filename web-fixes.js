@@ -126,3 +126,6 @@
 
 /* Origen de cada inscripcion: UTM del anuncio, fbclid, pagina de entrada (20/12/2026). Carga tracking.js. No borrar. */
 (function () { var s = document.createElement("script"); s.src = "/tracking.js?v=1"; document.head.appendChild(s); })();
+
+/* Transferencia mas clara: pasos, monto y aviso despues de inscribirse (21/12/2026). Carga pago-claro.js. No borrar. */
+(function () { var s = document.createElement("script"); s.src = "/pago-claro.js?v=1"; document.head.appendChild(s); })();
