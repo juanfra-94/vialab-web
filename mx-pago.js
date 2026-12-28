@@ -40,10 +40,6 @@
     var form = document.querySelector("form[data-vl-ins]");
     var pay = form && form.querySelector("fieldset.vl-ck__pay");
     if (!pay || pay.querySelector('input[value="rb"]')) return;
-    var st = document.createElement("style");
-    st.textContent = ".vlr-det{margin:4px 0 6px;padding:12px 14px;border-radius:14px;background:#F4F0FD;font:500 14px/1.45 Outfit,system-ui,sans-serif;color:#2B1470}" +
-      ".vlr-det div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.vlr-det b{font-weight:700}.vlr-det small{display:block;margin-top:6px;color:#675E7C;font-size:12.5px}";
-    document.head.appendChild(st);
     var legend = pay.querySelector("legend");
     function opcion(n) {
       var o = document.createElement("label");
@@ -53,10 +49,6 @@
     }
     var opt = opcion(12), opt6 = opcion(6);
     function cuotas() { var r = form.querySelector('input[name="pay"]:checked'); return r && r.getAttribute("data-cuotas") === "6" ? 6 : 12; }
-    var det = document.createElement("div");
-    det.className = "vlr-det";
-    det.setAttribute("data-vlr-det", "");
-    legend.insertAdjacentElement("afterend", det);
     legend.insertAdjacentElement("afterend", opt6);
     legend.insertAdjacentElement("afterend", opt);
 
@@ -64,12 +56,9 @@
     var orig = { btn: btn && btn.textContent, hint: hint && hint.textContent };
     function sync() {
       var v = (form.querySelector('input[name="pay"]:checked') || {}).value;
-      det.hidden = v !== "rb";
       [].forEach.call(pay.querySelectorAll("[data-vl-co-detail]"), function (d) { d.hidden = d.getAttribute("data-vl-co-detail") !== v; });
       if (v === "rb") {
         var n = cuotas();
-        det.innerHTML = '<div><span>Total en ' + n + ' mensualidades</span><b>$' + c["t" + n] + ' MXN</b></div>' +
-          '<small>Pago seguro con tarjeta de crédito en Rebill. Para pagar en un solo pago, elige transferencia (SPEI).</small>';
         if (btn) btn.textContent = "Pagar con tarjeta";
         if (hint) hint.textContent = "Se abre el pago seguro: ingresa tu tarjeta de crédito y selecciona las " + n + " mensualidades de $" + c["c" + n] + ".";
       } else {
