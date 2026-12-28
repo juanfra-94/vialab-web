@@ -129,3 +129,6 @@
 
 /* Transferencia mas clara: pasos, monto y aviso despues de inscribirse (21/12/2026). Carga pago-claro.js. No borrar. */
 (function () { var s = document.createElement("script"); s.src = "/pago-claro.js?v=1"; document.head.appendChild(s); })();
+
+/* Checkout Pro de Mercado Pago con 6 y 12 cuotas, Ofta y Eco AR (28/12/2026). Carga mp-checkout.js. No borrar. */
+(function () { var s = document.createElement("script"); s.src = "/mp-checkout.js?v=1"; document.head.appendChild(s); })();
