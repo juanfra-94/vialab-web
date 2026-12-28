@@ -1,9 +1,10 @@
 /* Vialab · México: pago con tarjeta (Rebill) en 6 o 12 mensualidades, además de SPEI.
-   Para sumar otro curso: agregar el slug con su link de Rebill y los montos que muestra Rebill. */
+   28/12/2026: cada opción abre su propio link de Rebill, que solo ofrece esas mensualidades y ya trae la financiación en el precio.
+   total = precio base (valor para Meta, sin cambios); t6 y t12 = lo que paga el cliente. Si cambia un precio, cambiarlo acá y en Rebill. */
 (function () {
   var CURSOS = {
-    "terapeutica-ocular-en-oftalmologia-practica-en-pequenos-animales": { link: "https://pay.rebill.com/vialab-academy/pl_2c8158dbcbb14d478d3f78502336900d", total: "1,511", c6: "281", c12: "153" },
-    "diplomatura-en-ecografia-animal": { link: "https://pay.rebill.com/vialab-academy/pl_3855b2aab8da4477a94e90beb6209a33", total: "3,020", c6: "562", c12: "306" }
+    "terapeutica-ocular-en-oftalmologia-practica-en-pequenos-animales": { total: "1,511", c6: "281", t6: "1,686", l6: "pl_99698f0fe0414f99a2ceefe00f8099ce", c12: "153", t12: "1,836", l12: "pl_45f538939f5646dba8fb5be7d35c72c9" },
+    "diplomatura-en-ecografia-animal": { total: "3,020", c6: "562", t6: "3,372", l6: "pl_93d59ed4b8304220b751844fe761fe5a", c12: "306", t12: "3,672", l12: "pl_454198b3e8ba4fa5b2777745091af532" }
   };
   var p = location.pathname;
   if (p !== "/mx" && p.indexOf("/mx/") !== 0) return;
@@ -44,15 +45,19 @@
       ".vlr-det div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.vlr-det b{font-weight:700}.vlr-det small{display:block;margin-top:6px;color:#675E7C;font-size:12.5px}";
     document.head.appendChild(st);
     var legend = pay.querySelector("legend");
-    var opt = document.createElement("label");
-    opt.className = "vl-ck__opt";
-    opt.innerHTML = '<input type="radio" name="pay" value="rb"> <span class="vl-ck__optin"> <span class="vl-ck__optt">Tarjeta de crédito <small>6 o 12 mensualidades</small></span> <span class="vl-ck__optp"><small>12 mensualidades de</small><strong>$' + c.c12 + '</strong></span> </span>';
+    function opcion(n) {
+      var o = document.createElement("label");
+      o.className = "vl-ck__opt";
+      o.innerHTML = '<input type="radio" name="pay" value="rb" data-cuotas="' + n + '"> <span class="vl-ck__optin"> <span class="vl-ck__optt">Tarjeta <small>de crédito</small></span> <span class="vl-ck__optp"><small>' + n + ' mensualidades</small><strong>$' + c["c" + n] + '</strong></span> </span>';
+      return o;
+    }
+    var opt = opcion(12), opt6 = opcion(6);
+    function cuotas() { var r = form.querySelector('input[name="pay"]:checked'); return r && r.getAttribute("data-cuotas") === "6" ? 6 : 12; }
     var det = document.createElement("div");
     det.className = "vlr-det";
     det.setAttribute("data-vlr-det", "");
-    det.innerHTML = '<div><span>12 mensualidades de</span><b>$' + c.c12 + ' MXN</b></div><div><span>6 mensualidades de</span><b>$' + c.c6 + ' MXN</b></div>' +
-      '<small>Pago seguro con tarjeta en Rebill. Las mensualidades incluyen el costo de financiación. Para pagar en un solo pago, elige transferencia (SPEI).</small>';
     legend.insertAdjacentElement("afterend", det);
+    legend.insertAdjacentElement("afterend", opt6);
     legend.insertAdjacentElement("afterend", opt);
 
     var btn = form.querySelector("[data-vl-ins-btn]"), hint = form.querySelector("[data-vl-co-hint]");
@@ -62,8 +67,11 @@
       det.hidden = v !== "rb";
       [].forEach.call(pay.querySelectorAll("[data-vl-co-detail]"), function (d) { d.hidden = d.getAttribute("data-vl-co-detail") !== v; });
       if (v === "rb") {
+        var n = cuotas();
+        det.innerHTML = '<div><span>Total en ' + n + ' mensualidades</span><b>$' + c["t" + n] + ' MXN</b></div>' +
+          '<small>Pago seguro con tarjeta de crédito en Rebill. Para pagar en un solo pago, elige transferencia (SPEI).</small>';
         if (btn) btn.textContent = "Pagar con tarjeta";
-        if (hint) hint.textContent = "Se abre el pago seguro con tarjeta para elegir 6 o 12 mensualidades.";
+        if (hint) hint.textContent = "Se abre el pago seguro: ingresa tu tarjeta de crédito y selecciona las " + n + " mensualidades de $" + c["c" + n] + ".";
       } else {
         if (btn && btn.textContent === "Pagar con tarjeta") btn.textContent = orig.btn;
         if (hint && /tarjeta/.test(hint.textContent)) hint.textContent = orig.hint;
@@ -80,13 +88,14 @@
       e.preventDefault(); e.stopImmediatePropagation();
       var name = String(d.get("name") || "").trim(), email = String(d.get("email") || "").trim();
       if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { form.reportValidity(); return; }
-      window.open(c.link, "_blank", "noopener");
+      var n = cuotas();
+      window.open("https://pay.rebill.com/vialab-academy/" + c["l" + n], "_blank", "noopener");
       var a = api();
       if (a) {
         fetch(a.url, {
           method: "POST", keepalive: true,
           headers: { "Content-Type": "application/json", apikey: a.key, Authorization: "Bearer " + a.key },
-          body: JSON.stringify({ action: "inscripcion", name: name, email: email, whatsapp: d.get("phone"), profession: d.get("role"), course: (document.querySelector("h1") || {}).innerText || document.title, method: "tarjeta mx (Rebill)", amount: "MXN " + c.total, website: d.get("website") || "" })
+          body: JSON.stringify({ action: "inscripcion", name: name, email: email, whatsapp: d.get("phone"), profession: d.get("role"), course: (document.querySelector("h1") || {}).innerText || document.title, method: "tarjeta mx (Rebill)", amount: "MXN " + c["t" + n] + " (" + n + " mensualidades de $" + c["c" + n] + ")", website: d.get("website") || "" })
         }).catch(function () {});
       }
       try { if (window.fbq) { var val = parseFloat(c.total.replace(",", "")), cn = ((document.querySelector("h1") || {}).innerText || "").trim();
