@@ -40,8 +40,7 @@
   var CURSOS = (MX ? "/mx" : "") + "/collections/all";
   function left() {
     var s = Math.max(0, Math.floor((END - Date.now()) / 1000));
-    return { d: 0, h: Math.floor(s / 3600), // todo en horas, sin días
-      m: Math.floor(s % 3600 / 60), s: s % 60 };
+    return { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
   }
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
   function short() { var t = left(); return (t.d ? t.d + "d " : "") + pad(t.h) + "h " + pad(t.m) + "m " + pad(t.s) + "s"; }
@@ -70,7 +69,7 @@
         '<div class="vlx-gift"><i>🎁</i><div><b>Tu regalo:</b> inscribite ahora con el precio 2026 y tené acceso a tu curso durante todo 2027.</div></div>' +
         '<a class="vlx-btn" href="' + CURSOS + '">Ver cursos →</a></div>' +
         '<div class="vlx-cdw"><p>La promo termina en</p><div class="vlx-boxes">' +
-        '<div><b data-k="h">00</b><span>horas</span></div>' +
+        '<div><b data-k="d">0</b><span>días</span></div><div><b data-k="h">00</b><span>horas</span></div>' +
         '<div><b data-k="m">00</b><span>min</span></div><div><b data-k="s">00</b><span>seg</span></div></div></div></div>');
       main.insertBefore(hero, main.firstChild);
       snow(hero.querySelector("canvas"), hero);
@@ -85,7 +84,7 @@
         '<div class="vlx-gift"><i>🎁</i><div>Inscribite ahora a este curso con el precio 2026 y cursalo a tu ritmo durante todo 2027.</div></div>' +
         '<a class="vlx-btn" href="#inscripcion">Inscribirme con el precio 2026 →</a></div>' +
         '<div class="vlx-cdw"><p>La promo termina en</p><div class="vlx-boxes">' +
-        '<div><b data-k="h">00</b><span>horas</span></div>' +
+        '<div><b data-k="d">0</b><span>días</span></div><div><b data-k="h">00</b><span>horas</span></div>' +
         '<div><b data-k="m">00</b><span>min</span></div><div><b data-k="s">00</b><span>seg</span></div></div></div></div>');
       main.insertBefore(sm, main.firstChild);
       snow(sm.querySelector("canvas"), sm);
