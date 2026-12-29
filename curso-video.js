@@ -3,7 +3,8 @@
 (function () {
   var VIDEOS = {
     "terapeutica-ocular-en-oftalmologia-practica-en-pequenos-animales": { src: "/video-oftalmologia.mp4", poster: "/video-oftalmologia.jpg", curso: "Oftalmología" },
-    "diplomatura-en-ecografia-animal": { src: "/video-ecografia.mp4", poster: "/video-ecografia.jpg", curso: "Ecografía" }
+    "diplomatura-en-ecografia-animal": { src: "/video-ecografia.mp4", poster: "/video-ecografia.jpg", curso: "Ecografía" },
+    "introduccion-a-la-dermatologia": { src: "/video-dermatologia.mp4", poster: "/video-dermatologia.jpg", curso: "Dermatología" }
   };
   var slug = (location.pathname.match(/\/products\/([^\/?#]+)/) || [])[1];
   var v = slug && VIDEOS[slug.replace(/\.html$/, "")];
