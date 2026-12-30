@@ -1965,8 +1965,23 @@ object-fit: cover;" width="1000"/>
 <aside class="vl-curso__aside" data-vl-aside=""><div class="vl-curso__co" id="inscripcion"><div class="vl-ck" data-vl-co="" id="vl-co-template--28698087129402__vialab_curso">
 <div class="vl-ck__top">
 <p class="vl-ck__kicker">Inscríbete al curso</p>
-<p class="vl-ck__name">Interpretación diagnóstica del laboratorio</p><p class="vl-ck__single"><small>Precio del curso</small><strong>$1.400 <span>MXN</span></strong></p></div>
-<form class="vl-ck__form" data-vl-ins="" novalidate=""><fieldset class="vl-ck__data">
+<p class="vl-ck__name">Interpretación diagnóstica del laboratorio</p></div>
+<form class="vl-ck__form" data-vl-ins="" novalidate=""><fieldset class="vl-ck__pay">
+<legend>Elige cómo pagar</legend><label class="vl-ck__opt">
+<input checked="" name="pay" type="radio" value="mx"/>
+<span class="vl-ck__optin">
+<span class="vl-ck__optt">Transferencia (SPEI) <small>un solo pago</small></span>
+<span class="vl-ck__optp"><small>MXN</small><strong>$1.400</strong></span>
+</span>
+</label>
+<div class="vl-ck__detail" data-vl-co-detail="mx">
+<div class="vl-ck__alias">
+<span>Transfiere a la CLABE</span>
+<strong class="is-num" data-vl-copy-src="">734180020023366560</strong>
+<button data-vl-copy="" type="button">Copiar CLABE</button>
+</div>
+<dl class="vl-ck__bank"><div><dt>Nombre</dt><dd>Santiago Romano</dd></div><div><dt>Entidad</dt><dd>Finco Pay</dd></div></dl>
+</div></fieldset><fieldset class="vl-ck__data">
 <legend>Tus datos</legend>
 <input aria-label="Nombre y apellido" autocomplete="name" name="name" placeholder="Nombre y apellido" required="" type="text"/>
 <input aria-label="Email" autocomplete="email" name="email" placeholder="Email" required="" type="email"/>
@@ -1991,7 +2006,7 @@ object-fit: cover;" width="1000"/>
   (function () {
     var root = document.getElementById("vl-co-template--28698087129402__vialab_curso"); if (!root) return;
     var form = root.querySelector('[data-vl-ins]'), btn = root.querySelector('[data-vl-ins-btn]'), err = root.querySelector('[data-vl-ins-err]'), hint = root.querySelector('[data-vl-co-hint]');
-    var WAONLY = true, INST = "6 cuotas de $29.800 MXN", MP = "", COURSE = "Interpretación diagnóstica del laboratorio", AMOUNT = "$1.400 MXN", WA = "5493516217628";
+    var WAONLY = false, INST = "6 cuotas de $29.800 MXN", MP = "https:\/\/mpago.li\/1Dk9wXu", COURSE = "Interpretación diagnóstica del laboratorio", AMOUNT = "$1.400 MXN", WA = "5493516217628";
     function method() { if (WAONLY) return 'wa'; var r = form.querySelector('input[name=pay]:checked'); return r ? r.value : ''; }
     var TXT = {
       mp: ['Pagar con Mercado Pago', 'Se abre Mercado Pago para pagar en cuotas con tu tarjeta.'],
