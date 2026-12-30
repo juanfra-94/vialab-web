@@ -3,6 +3,8 @@
    total = precio base (valor para Meta, sin cambios); t6 y t12 = lo que paga el cliente. Si cambia un precio, cambiarlo acá y en Rebill. */
 (function () {
   var CURSOS = {
+    "introduccion-a-la-cardiologia": { total: "1,511", c6: "281", t6: "1,686", l6: "pl_77c01279b6e64cc48c14e0b03a3fe191", c12: "153", t12: "1,836", l12: "pl_2e7ad7dfd760400990f3cb298fc8665b" },
+    "actualizacion-en-interpretacion-diagnostica-del-laboratorio-clinico-en-medicina-de-pequenos-animales": { total: "1,511", c6: "281", t6: "1,686", l6: "pl_ce6f3cb3e57c4b7da750e20e8dc16b37", c12: "153", t12: "1,836", l12: "pl_a5b433337fa94f429d50606e70c5a758" },
      "introduccion-a-la-dermatologia": { total: "1,511", c6: "281", t6: "1,686", l6: "pl_e9fb70c8e0ff466d91c69ad9a4b8215c", c12: "153", t12: "1,836", l12: "pl_d9e99f6726284ed3b6615e45e170a4db" },
     "terapeutica-ocular-en-oftalmologia-practica-en-pequenos-animales": { total: "1,511", c6: "281", t6: "1,686", l6: "pl_99698f0fe0414f99a2ceefe00f8099ce", c12: "153", t12: "1,836", l12: "pl_45f538939f5646dba8fb5be7d35c72c9" },
     "diplomatura-en-ecografia-animal": { total: "3,020", c6: "562", t6: "3,372", l6: "pl_93d59ed4b8304220b751844fe761fe5a", c12: "306", t12: "3,672", l12: "pl_454198b3e8ba4fa5b2777745091af532" }

@@ -1,5 +1,5 @@
 /* mp-checkout.js · Vialab · 28/12/2026
-   Checkout Pro de Mercado Pago en Oftalmología y Ecografía (solo Argentina).
+   Checkout Pro de Mercado Pago en todos los cursos (solo Argentina).
    - Suma la opción de 12 cuotas. Usa el mismo valor "mp" que la de 6, así la inscripción,
      el monto, los UTM (tracking.js) y los eventos de Meta siguen funcionando igual.
    - Al tocar "Pagar con Mercado Pago" abre el pago en la misma pestaña, con la cuota en el nombre.
@@ -11,7 +11,9 @@
   var CURSOS = {
     'terapeutica-ocular-en-oftalmologia-practica-en-pequenos-animales': { id: 'ofta', c6: '$29.800', c12: '$19.900' },
     'diplomatura-en-ecografia-animal': { id: 'eco', c6: '$54.000', c12: '$35.500' },
-     'introduccion-a-la-dermatologia': { id: 'derma', c6: '$29.800', c12: '$19.900' }
+    'introduccion-a-la-dermatologia': { id: 'derma', c6: '$29.800', c12: '$19.900' },
+    'introduccion-a-la-cardiologia': { id: 'cardio', c6: '$29.800', c12: '$19.900' },
+    'actualizacion-en-interpretacion-diagnostica-del-laboratorio-clinico-en-medicina-de-pequenos-animales': { id: 'labo', c6: '$29.800', c12: '$19.900' }
   };
   var m = location.pathname.match(/^\/products\/([^\/?#]+?)(?:\.html)?\/?$/), curso = m && CURSOS[m[1]];
   if (!curso) return;
