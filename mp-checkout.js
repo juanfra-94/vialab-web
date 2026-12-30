@@ -10,7 +10,8 @@
   var API = 'https://qvjsgpteudbpeaxkehey.supabase.co/functions/v1/mp-checkout';
   var CURSOS = {
     'terapeutica-ocular-en-oftalmologia-practica-en-pequenos-animales': { id: 'ofta', c6: '$29.800', c12: '$19.900' },
-    'diplomatura-en-ecografia-animal': { id: 'eco', c6: '$54.000', c12: '$35.500' }
+    'diplomatura-en-ecografia-animal': { id: 'eco', c6: '$54.000', c12: '$35.500' },
+     'introduccion-a-la-dermatologia': { id: 'derma', c6: '$29.800', c12: '$19.900' }
   };
   var m = location.pathname.match(/^\/products\/([^\/?#]+?)(?:\.html)?\/?$/), curso = m && CURSOS[m[1]];
   if (!curso) return;
