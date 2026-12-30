@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Pago aprobado | Vialab Academy</title>
+<!-- Página de éxito de Rebill (México). Cada link de Rebill redirige acá con ?c=<curso>-<mensualidades>. 30/12/2026 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap">
+<style>body{margin:0;background:#f3f0fc;color:#1d1147;font:400 17px/1.5 Outfit,system-ui,sans-serif}main{max-width:460px;margin:0 auto;padding:56px 24px;box-sizing:border-box}h1{font-size:30px;line-height:1.15;margin:0 0 14px}p{margin:0 0 18px}.ok{width:56px;height:56px;border-radius:50%;background:#1f9d57;color:#fff;font-size:30px;line-height:56px;text-align:center;margin:0 0 22px}a.b{display:block;text-align:center;padding:16px;border-radius:14px;background:#168a4a;color:#fff;font-weight:600;text-decoration:none;margin:24px 0 18px}.n{font-size:15px;color:#4a3d86}</style></head>
+<body><main>
+<div class="ok" aria-hidden="true">✓</div>
+<h1>¡Pago aprobado! Ya estás inscrito.</h1>
+<p>Te enviamos el acceso al campus<span data-curso></span> por correo en el día.</p>
+<a class="b" data-wa href="https://wa.me/5493516217628?text=Hola%20Vialab%20Academy!%20Ya%20pagu%C3%A9%20con%20tarjeta%20y%20quiero%20recibir%20mi%20acceso.">Avisar por WhatsApp y recibir mi acceso</a>
+<p class="n">Se abre WhatsApp con el mensaje ya escrito. Si no te llega el correo, revisa también la carpeta de spam.</p>
+</main>
+<script>
+(function () {
+  var CURSOS = { ofta: ['Oftalmología', '281', '153'], eco: ['Ecografía', '562', '306'], derma: ['Dermatología', '281', '153'], cardio: ['Cardiología', '281', '153'], labo: ['Laboratorio clínico', '281', '153'] };
+  var m = (new URLSearchParams(location.search).get('c') || '').match(/^([a-z]+)-(6|12)$/), k = m && Object.prototype.hasOwnProperty.call(CURSOS, m[1]) && CURSOS[m[1]], d = {};
+  try { d = JSON.parse(localStorage.getItem('vl_mx') || '{}') || {}; } catch (e) {}
+  if (!k) return;
+  document.querySelector('[data-curso]').textContent = ' del curso de ' + k[0];
+  var t = 'Hola Vialab Academy! Ya pagué con tarjeta y quiero recibir mi acceso.\n\nCurso: ' + k[0] + '\nPago: ' + m[2] + ' mensualidades de $' + (m[2] === '6' ? k[1] : k[2]) + ' MXN';
+  if (d.curso === m[1] && Date.now() - d.t < 864e5) t += '\nNombre: ' + d.nombre + '\nEmail: ' + d.email;
+  document.querySelector('[data-wa]').href = 'https://wa.me/5493516217628?text=' + encodeURIComponent(t);
+})();
+</script></body></html>
