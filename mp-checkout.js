@@ -49,8 +49,9 @@
     r12.checked = false; r12.removeAttribute('checked'); r12.setAttribute('data-cuotas', '12');
     l12.querySelector('.vl-ck__optp small').textContent = '12 cuotas de';
     l12.querySelector('.vl-ck__optp strong').textContent = curso.c12;
-    l6.insertAdjacentElement('afterend', l12);
-    r6.checked = true;
+    l6.insertAdjacentElement('beforebegin', l12);
+    r12.checked = true; /* 12 cuotas primera y elegida, igual que en las tarjetas (30/12/2026) */
+    r12.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
   function pagar(linkViejo) {
