@@ -52,7 +52,11 @@
    Para sumar otro curso: agregar su slug y una descripción corta en CORTO. */
 (function () {
   var CORTO = {
-    "diplomatura-en-ecografia-animal": "Ecografía abdominal de perros y gatos: del manejo del ecógrafo al protocolo AFAST en urgencias."
+    "diplomatura-en-ecografia-animal": "Ecografía abdominal de perros y gatos: del manejo del ecógrafo al protocolo AFAST en urgencias.",
+    "terapeutica-ocular-en-oftalmologia-practica-en-pequenos-animales": "Terapéutica ocular para la consulta veterinaria diaria: elegir el tratamiento adecuado y prescribir con criterio.",
+    "introduccion-a-la-dermatologia": "Patologías dérmicas en perros y gatos: técnicas diagnósticas de la clínica diaria, prurito y otitis.",
+    "introduccion-a-la-cardiologia": "Bases del corazón aplicadas a la clínica veterinaria: auscultación, radiografía, ecocardiografía y electrocardiograma.",
+    "actualizacion-en-interpretacion-diagnostica-del-laboratorio-clinico-en-medicina-de-pequenos-animales": "Hemogramas, bioquímica y urianálisis con criterio clínico: del resultado al diagnóstico en perros y gatos."
   };
   var slug = ((location.pathname.match(/\/products\/([^\/?#]+)/) || [])[1] || "").replace(/\.html$/, "");
   if (!CORTO[slug] || !window.matchMedia || !matchMedia("(max-width:760px)").matches) return;
