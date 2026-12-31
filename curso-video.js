@@ -45,3 +45,72 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
+
+/* Vialab · Diseño para celular de la página de curso (31/12/2026).
+   Orden: promo en una franja chica, curso con precio y botón, video, formulario, resto.
+   El precio se lee del formulario (no se carga acá). En compu no cambia nada.
+   Para sumar otro curso: agregar su slug y una descripción corta en CORTO. */
+(function () {
+  var CORTO = {
+    "diplomatura-en-ecografia-animal": "Ecografía abdominal de perros y gatos: del manejo del ecógrafo al protocolo AFAST en urgencias."
+  };
+  var slug = ((location.pathname.match(/\/products\/([^\/?#]+)/) || [])[1] || "").replace(/\.html$/, "");
+  if (!CORTO[slug] || !window.matchMedia || !matchMedia("(max-width:760px)").matches) return;
+  var MX = location.pathname.indexOf("/mx/") === 0;
+
+  var st = document.createElement("style");
+  st.textContent = ".vlm-price{margin:16px 0 0;min-height:76px;color:#1c0673}.vlm-price small{display:block;font-size:14px;line-height:1.4;color:#4a3f86}.vlm-price b{display:block;font-size:clamp(21px,6.9vw,28px);line-height:1.2;font-weight:700}" +
+    ".vlm-btn{display:block;margin-top:14px;padding:16px;border-radius:999px;background:#5b35d5;color:#fff!important;text-align:center;font-weight:700;font-size:17px;line-height:1.5;text-decoration:none}" +
+    "@media (max-width:760px){.vl-curso .vl-curso__main>.vl-curso__media{order:1!important}#inscripcion{scroll-margin-top:52px}" +
+    ".vlx-sm canvas,.vlx-sm .vlx-k,.vlx-sm .vlx-gift,.vlx-sm .vlx-btn,.vlx-sm .vlx-cdw p{display:none!important}" +
+    ".vlx-sm .vlx-in{display:flex!important;align-items:center;justify-content:space-between;gap:10px!important;padding:10px 14px!important}" +
+    ".vlx-sm .vlx-h{font-size:14px!important;line-height:1.25!important;margin:0!important;letter-spacing:0!important}" +
+    ".vlx-sm .vlx-cdw{background:none!important;border:0!important;padding:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;flex:0 0 auto}" +
+    ".vlx-sm .vlx-boxes{gap:4px!important;flex-wrap:nowrap!important}.vlx-sm .vlx-boxes div{flex:0 0 40px!important;min-width:0!important;box-sizing:border-box;padding:5px 2px!important;border-radius:9px!important}" +
+    ".vlx-sm .vlx-boxes b{font-size:16px!important}.vlx-sm .vlx-boxes span{font-size:9px!important;letter-spacing:0!important}.vlx-sm .vlx-boxes div.vlm-off{display:none!important}" +
+    ".vlx-bar{font-size:12px!important}.vlx-bar .vlx-short{display:none!important}}";
+  document.head.appendChild(st);
+
+  function opcion(re) {
+    var r = null;
+    document.querySelectorAll("form[data-vl-ins] .vl-ck__opt").forEach(function (o) {
+      var s = o.querySelector(".vl-ck__optp small"), b = o.querySelector(".vl-ck__optp strong");
+      if (!r && s && b && re.test(s.textContent)) r = { t: s.textContent.trim(), p: b.textContent.trim() };
+    });
+    return r;
+  }
+  function go() {
+    var head = document.querySelector(".vl-curso__head"), intro = head && head.querySelector(".vl-curso__intro");
+    if (!intro || head.querySelector(".vlm-price")) return;
+    intro.textContent = CORTO[slug];
+    var meta = head.querySelector(".vl-curso__meta"), h2 = document.querySelector(".vl-curso__block h2");
+    if (meta && h2) h2.insertAdjacentElement("afterend", meta);
+    var box = document.createElement("div"); box.className = "vlm-price";
+    var a = document.createElement("a"); a.className = "vlm-btn"; a.href = "#inscripcion"; a.textContent = "Inscribirme";
+    a.addEventListener("click", function () { try { if (window.clarity) clarity("event", "InscribirmeArriba"); } catch (e) {} });
+    intro.insertAdjacentElement("afterend", box); box.insertAdjacentElement("afterend", a);
+
+    // Las 12 cuotas las suma otro script: se esperan un momento y, si no están, se muestra la opción que haya.
+    var n = 0;
+    (function precio() {
+      var c = opcion(/^12 (cuotas|mensualidades)/i);
+      if (!c && n++ < 30) return setTimeout(precio, 150);
+      c = c || opcion(/cuotas|mensualidades/i);
+      var u = opcion(MX ? /^MXN/i : /^total/i), cur = MX ? " MXN" : "";
+      function el(tag, txt) { var e = document.createElement(tag); e.textContent = txt; box.appendChild(e); }
+      if (c) {
+        el("small", MX ? "Con tarjeta de crédito" : "Mercado Pago, con tarjeta de crédito");
+        el("b", c.t + (/ de$/.test(c.t) ? " " : " de ") + c.p.replace(/\s*MXN/i, "") + cur);
+        if (u) el("small", "o " + u.p.replace(/\s*MXN/i, "") + cur + " por transferencia");
+      } else if (u) { el("small", "Por transferencia"); el("b", u.p + cur); }
+    })();
+
+    // Sin el recuadro de días cuando falta menos de un día.
+    function dias() {
+      var d = document.querySelector('.vlx-sm .vlx-boxes b[data-k="d"]');
+      if (d) d.parentElement.classList.toggle("vlm-off", d.textContent.trim() === "0");
+    }
+    setTimeout(dias, 0); setInterval(dias, 1000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
