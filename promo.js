@@ -1,6 +1,6 @@
 /* Vialab · Campaña de fiestas. Script aparte: para extender, cambiar END; para apagar, LIVE = false. */
 (function () {
-  var END = Date.parse("2027-01-01T02:50:00-03:00"); // cierre real (hora Argentina)
+  var END = Date.parse("2027-01-03T23:59:00-03:00"); // cierre real (hora Argentina)
   var LIVE = true; // false = solo se ve con ?promo=1 (vista previa)
   try {
     if (/[?&]promo=1/.test(location.search)) sessionStorage.setItem("vlPromo", "1");
